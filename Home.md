@@ -1,7 +1,7 @@
-# NAME
+##  NAME
     kmeria_wrapper.pl - A parallel wrapper for KMERIA pipeline.
 
-# SYNOPSIS
+##  SYNOPSIS
     kmeria_wrapper.pl --step <step> [options]
 
      Steps:
@@ -60,14 +60,14 @@
        --pheno|-s        [FILE]      Phenotype file
        --pheno-col|-n    [INT]       Phenotype column [default: 1]
 
-# DESCRIPTION
+##  DESCRIPTION
 
     kmeria_wrapper.pl is a wrapper script for generating job scripts for the
     KMERIA pipeline, with support for various job schedulers (SLURM, SGE,
     PBS). These scripts need to be manually submitted to the cluster system.
 
-# EXAMPLES
-  ## Generate scripts for the complete pipeline using KMERIA
+##  EXAMPLES
+  ###  Generate scripts for the complete pipeline using KMERIA
 ``
     perl /path/to/kmeria_wrapper.pl --step all \ --input /path/to/fastq_files
     \ --output /path/to/kmeria_results \ --samples sample.list \ --threads 32
@@ -77,7 +77,7 @@
     /path/to/phenotypes.txt \ --pheno-col 1 \ --scheduler slurm \ --queue
     hebhcnormal01
 ``
-  ## Count k-mers for multiple samples in parallel using KMERIA
+  ###  Count k-mers for multiple samples in parallel using KMERIA
 ``
     perl /path/to/kmeria_wrapper.pl --step count \ --input
     /path/to/fastq_files \ --output /path/to/output/kmer_counts \ --threads 32
@@ -85,12 +85,12 @@
     --batch_size 2 \ --use-kmc \ Optional --kmc-memory 32 \ --scheduler slurm
     \ --queue hebhcnormal01 # queue name
 ``
-# REQUIREMENTS
+##  REQUIREMENTS
     - KMERIA (https://github.com/Sh1ne111/KMERIA) - KMC
     (https://github.com/refresh-bio/KMC) - optional, for KMC counting mode -
     Perl modules: Getopt::Long, File::Basename, File::Path, Cwd, Pod::Usage -
     Job schedulers (optional): SLURM, SGE, or PBS - pigz (for parallel
     compression)
 
-# AUTHOR
-    Based on KMERIA by Chen Shuai (chensss1209@gmail.com)
+##  AUTHOR
+    KMERIA by Chen Shuai (chensss1209@gmail.com)
