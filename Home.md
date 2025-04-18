@@ -1,4 +1,4 @@
-`aaaa`
+`
 NAME
     kmeria_wrapper.pl - A parallel wrapper for KMERIA pipeline.
 
@@ -111,3 +111,4 @@ REQUIREMENTS
 
 AUTHOR
     Based on KMERIA by Chen Shuai (chensss1209@gmail.com)* * 
+`
