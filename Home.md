@@ -84,11 +84,12 @@
     \ --queue hebhcnormal01 # queue name
 ``
 ##  REQUIREMENTS
-    - KMERIA (https://github.com/Sh1ne111/KMERIA) - KMC
-    (https://github.com/refresh-bio/KMC) - optional, for KMC counting mode -
-    Perl modules: Getopt::Long, File::Basename, File::Path, Cwd, Pod::Usage -
-    Job schedulers (optional): SLURM, SGE, or PBS - pigz (for parallel
-    compression)
+    - KMERIA (https://github.com/Sh1ne111/KMERIA) 
+    - KMC (https://github.com/refresh-bio/KMC) - optional, for KMC counting mode 
+    - Perl modules: Getopt::Long, File::Basename, File::Path, Cwd, Pod::Usage 
+    - Job schedulers (optional): SLURM, SGE, or PBS 
+    - pigz (for parallel compression)
+    - plink (https://www.cog-genomics.org/plink/)
 
 ##  AUTHOR
     KMERIA by Chen Shuai (chensss1209@gmail.com)
