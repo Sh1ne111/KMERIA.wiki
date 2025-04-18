@@ -1,3 +1,4 @@
+
 NAME
     kmeria_wrapper.pl - A parallel wrapper for KMERIA pipeline.
 
@@ -67,20 +68,39 @@ DESCRIPTION
 
 EXAMPLES
   Generate scripts for the complete pipeline using KMERIA
-    perl /path/to/kmeria_wrapper.pl --step all \ --input /path/to/fastq_files
-    \ --output /path/to/kmeria_results \ --samples sample.list \ --threads 32
-    \ --memory 32G \ --kmer 31 \ --min-abund 5 \ --max-abund 1000 \
-    --batch_size 2 \ --use-kmc \ --use-kctm2 \ # Optional --kmc-memory 32 \ #
-    Optional --ploidy 4 \ --depth-file /path/to/sample_depths.txt \ --pheno
-    /path/to/phenotypes.txt \ --pheno-col 1 \ --scheduler slurm \ --queue
-    hebhcnormal01
+    perl /path/to/kmeria_wrapper.pl --step all \ 
+          --input /path/to/fastq_files \ 
+          --output /path/to/kmeria_results \ 
+          --samples sample.list \ 
+          --threads 32 \ 
+          --memory 32G \ 
+          --kmer 31 \ 
+          --min-abund 5 \ 
+          --max-abund 1000 \
+          --batch_size 2 \ 
+          --use-kmc \ 
+          --use-kctm2 \ # Optional 
+          --kmc-memory 32 \ # Optional 
+          --ploidy 4 \ 
+          --depth-file /path/to/sample_depths.txt \ 
+          --pheno /path/to/phenotypes.txt \ 
+          --pheno-col 1 \ 
+          --scheduler slurm \ 
+          --queue hebhcnormal01
 
   Count k-mers for multiple samples in parallel using KMERIA
-    perl /path/to/kmeria_wrapper.pl --step count \ --input
-    /path/to/fastq_files \ --output /path/to/output/kmer_counts \ --threads 32
-    \ --memory 32G \ --kmer 31 \ --min-abund 5 \ --max-abund 1000 \
-    --batch_size 2 \ --use-kmc \ Optional --kmc-memory 32 \ --scheduler slurm
-    \ --queue hebhcnormal01 # queue name
+    perl /path/to/kmeria_wrapper.pl --step count \ 
+          --input/path/to/fastq_files \ 
+          --output /path/to/output/kmer_counts \ 
+          --threads 32 \ 
+          --memory 32G \ 
+          --kmer 31 \ 
+          --min-abund 5 \ --max-abund 1000 \
+          --batch_size 2 \ 
+          --use-kmc \ Optional 
+          --kmc-memory 32 \ 
+          --scheduler slurm \ 
+          --queue hebhcnormal01 # queue name
 
 REQUIREMENTS
     - KMERIA (https://github.com/Sh1ne111/KMERIA) - KMC
@@ -90,4 +110,4 @@ REQUIREMENTS
     compression)
 
 AUTHOR
-    Based on KMERIA by Chen Shuai (chensss1209@gmail.com)
+    Based on KMERIA by Chen Shuai (chensss1209@gmail.com)* * 
