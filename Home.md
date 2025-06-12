@@ -66,7 +66,8 @@
 
 ##  EXAMPLES
   ###  Generate scripts for the complete pipeline using KMERIA
-``
+
+```
     perl /path/to/kmeria_wrapper.pl \
         --step all \ 
         --input /path/to/fastq_files \ 
@@ -89,9 +90,9 @@
         --queue hebhcnormal01
 
 
-``
+```
   ###  Count k-mers for multiple samples in parallel using KMERIA
-``
+```
     perl /path/to/kmeria_wrapper.pl \
         --step count \ 
         --input /path/to/fastq_files \ 
@@ -106,7 +107,7 @@
         --kmc-memory 32 \ 
         --scheduler slurm \ 
         --queue hebhcnormal01 # queue name
-``
+```
 ##  REQUIREMENTS
     - KMERIA (https://github.com/Sh1ne111/KMERIA) 
     - KMC (https://github.com/refresh-bio/KMC) - optional, for KMC counting mode 
