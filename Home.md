@@ -88,8 +88,6 @@
         --pheno-col 1 \ 
         --scheduler slurm \ 
         --queue hebhcnormal01
-
-
 ```
   ###  Count k-mers for multiple samples in parallel using KMERIA
 ```
