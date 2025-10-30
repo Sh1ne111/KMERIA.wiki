@@ -254,9 +254,9 @@
     - File::Path 
     - Cwd 
     - Pod::Usage
-
-## FILE FORMATS
 ```
+## FILE FORMATS
+
   Sample list file
 Plain text file with one sample name per line (no header):
   sample1
