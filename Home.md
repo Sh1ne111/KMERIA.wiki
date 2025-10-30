@@ -17,10 +17,7 @@ This document contains detailed instructions for using the KMERIA software, aimi
   - [1. Blast based method to quickly anchor the genome location of associated k-mers](#1-blast-based-method-to-quickly-anchor-the-genome-location-of-associated-k-mers-naive-approach)
   - [2. Graph-based pangenome architectures improve physical mapping precision](#2-graph-based-pangenome-architectures-improve-physical-mapping-precision-of-association-linked-k-mers)
   - [3. Strategies enable enhanced alignment accuracy to linear monoploid reference genomes](#3-strategies-enable-enhanced-alignment-accuracy-to-linear-monoploid-reference-genomes-through-positional-constraints-derived-from-association-k-mer-linked-reads)
-- [Miscellaneous](#miscellaneous)
-  - [1. Get the k-mer dosage](#1-get-the-k-mer-dosage)
-  - [2. Calculate the GWAS significant threshold](#2-calculate-the-gwas-significant-threshold)
-  - [3. Manhattan Plot](#3-manhattan-plot)
+
 
 
 
