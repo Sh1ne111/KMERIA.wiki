@@ -45,7 +45,7 @@ Examples:
 #### (2) Create the k-mers count matrices at the population level.
 
 ```
-Usage: kctm [options] -i <input_file> -o <output_prefix>
+Usage: kmeria kctm [options] -i <input_file> -o <output_prefix>
 
 Supported formats:
   - KMC databases (sorted KMC3 format)
@@ -83,7 +83,7 @@ Other options:
 === CONVERSION MODE ===
 Convert binary k-mer matrix files to text format
 
-Usage: kctm --convert [options]
+Usage: kmeria kctm --convert [options]
 
 Single file conversion:
   -i, --input FILE        Input binary file
@@ -97,11 +97,11 @@ Batch conversion:
 Examples:
   # Build matrix from mixed formats
   echo "sample1.kmc_pre" > databases.txt
-  echo "sample2.bin" >> databases.txt
-  kctm -i databases.txt -o output_matrix
+  or echo "sample2.bin" >> databases.txt
+  kmeria kctm -i databases.txt -o output_matrix
 
   # Convert binary to text
-  kctm --convert -i matrix.0001.bin -o matrix.0001.txt -v
+  kmeria kctm --convert -i matrix.0001.bin -o matrix.0001.txt -v
 ```
 
 #### (3) Invalid k-mers filtration and correction.
@@ -111,7 +111,7 @@ Examples:
 # @Version:           v3.0.0
 #
 # Usage: 
-#             filter [options]
+#             kmeria filter [options]
 #
 # Required options:
 #             -i  STR     Directory of k-mer abundance matrices <input_dir>
@@ -140,16 +140,16 @@ Examples:
 #
 # Examples:
 #             # Process compressed files, output compressed format (preserves compression)
-#             filter -i matrices/ -o filtered/ -d depths.txt --output-format compressed -v
+#             kmeria filter -i matrices/ -o filtered/ -d depths.txt --output-format compressed -v
 #
 #             # Process any format, output text
-#             filter -i matrices/ -o filtered/ -d depths.txt
+#             kmeria filter -i matrices/ -o filtered/ -d depths.txt
 #
 #             # Convert compressed to text while filtering
-#             filter -i matrices/ -o filtered/ -d depths.txt --input-format compressed
+#             kmeria filter -i matrices/ -o filtered/ -d depths.txt --input-format compressed
 #
 #             # Process with custom parameters
-#             filter -i matrices/ -o filtered/ -d depths.txt -t 16 -c 500 -s 0.9 --output-format compressed
+#             kmeria filter -i matrices/ -o filtered/ -d depths.txt -t 16 -c 500 -s 0.9 --output-format compressed
 ```
 
 #### (4) Convert k-mer count matrices to BIMBAM dosage format
