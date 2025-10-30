@@ -1,8 +1,8 @@
  ## Step by step usage
-Building k-mer count matrices from resequencing reads. First, you need to decide on the k-mer size. In general, the k-mer length should not exceed 31 bp and should be the same for all individuals. We recommend using 31-mers. In addition, the raw data needs to undergo quality control, and the input files should be organized for downstream analysis
-
 
 #### (1) Count k-mers for each individual separately
+Building k-mer count matrices from resequencing reads. First, you need to decide on the k-mer size. In general, the k-mer length should not exceed 31 bp and should be the same for all individuals. We recommend using 31-mers. In addition, the raw data needs to undergo quality control, and the input files should be organized for downstream analysis
+
 ```
 # kmer counting
 kmeria count sample1_r1/r2.fastq.gz -t 4 -C -o sample1_k31.bin
