@@ -210,7 +210,7 @@
     - sample_sort_k31.kmc_pre, sample_sort_k31.kmc_suf (sorted for kctm)
 
   Complete pipeline with parallel association
-   # Full workflow ending with parallel bimbamAsso 
+    Full workflow ending with parallel bimbamAsso 
     perl kmeria_wrapper.pl --step all \ 
                            -i /data/fastq_files \ 
                            -o /results/full_analysis \ 
@@ -225,7 +225,7 @@
                            --scheduler slurm \
                            --queue normal
 
-   # Same pipeline using KMC for counting
+   Same pipeline using KMC for counting
    perl kmeria_wrapper.pl --step all \
                           -i /data/fastq_files \ 
                           -o /results/full_analysis \ 
@@ -256,6 +256,7 @@
     - Pod::Usage
 
 ## FILE FORMATS
+```
   Sample list file
 Plain text file with one sample name per line (no header):
   sample1
@@ -280,6 +281,7 @@ Tab or space-separated file with format:
   FAMID  INDID  COV1  COV2  COV3  ...
   1      sample1  0.5   1.2   -0.3
   1      sample2  -0.2  0.8   0.5
+```
 ## PERFORMANCE TIPS
 
   Batch Size Selection
@@ -294,6 +296,7 @@ Tab or space-separated file with format:
    - Pre-compute kinship and covariates for faster runs
 
 ## TROUBLESHOOTING
+```
   Common Issues and Solutions
     Issue: "No samples found to process" 
      - Check that FASTQ/FASTA files have correct extensions (.fq, .fastq, .fa, .fasta) 
@@ -323,7 +326,7 @@ Tab or space-separated file with format:
     output_dir/03_filtered_matrices/filter_job.log
     output_dir/04_bimbam/convert_job.log
     output_dir/05_association/asso_job.log
-
+```
 ## FREQUENTLY ASKED QUESTIONS
   Should I use kmeria count or KMC?
     Use kmeria count (default) for: - Most standard analyses - Faster processing time - Lower memory requirements - Direct KMERIA pipeline
