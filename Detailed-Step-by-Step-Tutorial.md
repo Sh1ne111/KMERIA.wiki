@@ -1,4 +1,4 @@
- #### 3. Step by step usage
+ #### Step by step usage
 Building k-mer count matrices from resequencing reads. First, you need to decide on the k-mer size. In general, the k-mer length should not exceed 31 bp and should be the same for all individuals. We recommend using 31-mers. In addition, the raw data needs to undergo quality control, and the input files should be organized for downstream analysis
 
 
