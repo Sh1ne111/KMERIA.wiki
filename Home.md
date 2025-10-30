@@ -175,22 +175,23 @@
 
 ## K-MER COUNTING METHODS
 ```
-    The wrapper supports two k-mer counting methods:
+The wrapper supports two k-mer counting methods:
 
-  Method 1: kmeria count (Default)
+ Method 1: kmeria count (Default)
     Usage: perl kmeria_wrapper.pl --step count --input /data --output /results --kmer 31
 
-    Generated command example: kmeria count -k 31 -t 32 -o sample1_k31.bin
-    input.fq.gz
+    Generated command example: kmeria count -k 31 -t 32 -o sample1_k31.bin input.fq.gz
 
-    Options specific to kmeria count: 
+   Options specific to kmeria count: 
      -C, --count-separate-strands : Count forward and reverse strands separately (disables canonical k-mer mode) 
      -T, --text-output : Output in text format instead of binary # --partition-bits INT : Partitioning bits for memory optimization [default: 16] -c,
      --compress-homopolymers : Compress homopolymer regions (experimental)
 
-    Output files: - Binary format (default): sample_k31.bin - Text format (with -T): sample_k31.txt
+    Output files: 
+      - Binary format (default): sample_k31.bin 
+      - Text format (with -T): sample_k31.txt
 
-  Method 2: KMC (Alternative)
+ Method 2: KMC (Alternative)
     Advantages: 
     - Well-established tool 
     - Highly optimized for large datasets
@@ -243,7 +244,7 @@
                           --min-abund 5 \
                           --scheduler slurm \
                           --queue normal
-
+```
     Software dependencies: 
     - KMERIA v2.0+[](https://github.com/Sh1ne111/KMERIA) 
     - KMC v3.0+ (optional, use with --use-kmc)[](https://github.com/refresh-bio/KMC) 
