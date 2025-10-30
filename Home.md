@@ -172,7 +172,9 @@
                            --kinship-precision 10 \
                            --output-precision 5
  ```
+
 ## K-MER COUNTING METHODS
+```
     The wrapper supports two k-mer counting methods:
 
   Method 1: kmeria count (Default)
@@ -195,7 +197,7 @@
     - Sorted output compatible with kctm
 
     Usage: perl kmeria_wrapper.pl --step count --input data/ --output results/ --kmer 31 --use-kmc --kmc-memory 16
-
+```
     Generated command example: 
     kmc -k31 -t32 -m16 -b -ci4 -cs1000 @sample_list.txt output_k31 temp_dir kmc_tools transform output_k31 sort output_sort_k31
 
