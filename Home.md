@@ -1,3 +1,29 @@
+# KMERIA Wiki Documentation
+
+This document contains detailed instructions for using the KMERIA software, aiming to guide users from installation and configuration to running the complete analysis pipeline.
+
+## Table of Contents
+- [Pipeline (Easy Mode) - kmeria_wrapper.pl](#pipeline-easy-mode---kmeria_wrapperpl)
+- [Detailed Step-by-Step Tutorial](#detailed-step-by-step-tutorial)
+  - [1. Input Data](#1-input-data)
+  - [2. Step-by-Step Usage](#2-step-by-step-usage)
+    - [(1) Count k-mers for each individual separately](#1-count-k-mers-for-each-individual-separately)
+    - [(2) Create the k-mers count matrices at the population level](#2-create-the-k-mers-count-matrices-at-the-population-level)
+    - [(3) Invalid k-mers filtration and correction](#3-invalid-k-mers-filtration-and-correction)
+    - [(4) Convert k-mer count matrices to BIMBAM dosage format](#4-convert-k-mer-count-matrices-to-bimbam-dosage-format)
+    - [(5) Q + K calculation (population stratification and kinship)](#5-q--k-calculation-population-stratification-and-kinship)
+    - [(6) k-mer-based association studies](#6-k-mer-based-association-studies)
+- [Post-GWAS Analysis](#post-gwas-analysis)
+  - [1. Blast based method to quickly anchor the genome location of associated k-mers](#1-blast-based-method-to-quickly-anchor-the-genome-location-of-associated-k-mers-naive-approach)
+  - [2. Graph-based pangenome architectures improve physical mapping precision](#2-graph-based-pangenome-architectures-improve-physical-mapping-precision-of-association-linked-k-mers)
+  - [3. Strategies enable enhanced alignment accuracy to linear monoploid reference genomes](#3-strategies-enable-enhanced-alignment-accuracy-to-linear-monoploid-reference-genomes-through-positional-constraints-derived-from-association-k-mer-linked-reads)
+- [Miscellaneous](#miscellaneous)
+  - [1. Get the k-mer dosage](#1-get-the-k-mer-dosage)
+  - [2. Calculate the GWAS significant threshold](#2-calculate-the-gwas-significant-threshold)
+  - [3. Manhattan Plot](#3-manhattan-plot)
+
+
+
 ## NAME
     kmeria_wrapper.pl - A parallel wrapper for KMERIA pipeline (v2.0)
 
