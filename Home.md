@@ -1,7 +1,7 @@
-NAME
+## NAME
     kmeria_wrapper.pl - A parallel wrapper for KMERIA pipeline (v2.0)
 
-SYNOPSIS
+## SYNOPSIS
     kmeria_wrapper.pl --step <step> [options]
 
      Steps:
