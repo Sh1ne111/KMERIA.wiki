@@ -171,7 +171,7 @@
                            --use-bimbam-tools \ 
                            --kinship-precision 10 \
                            --output-precision 5
- 
+ ```
 ## K-MER COUNTING METHODS
     The wrapper supports two k-mer counting methods:
 
@@ -256,7 +256,7 @@
     - Pod::Usage
 
 ## FILE FORMATS
-
+```
   Sample list file
 Plain text file with one sample name per line (no header):
   sample1
