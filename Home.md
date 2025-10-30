@@ -73,7 +73,7 @@
        --kinship-precision [INT]    Precision for kinship matrix [default: 10]
        --output-precision  [INT]    Precision for association output [default: 5]
 
-DESCRIPTION
+## DESCRIPTION
     kmeria_wrapper.pl is a wrapper script for generating job scripts for the
     KMERIA v2.0 pipeline. It generates bash scripts that can be manually
     submitted to cluster job schedulers (SLURM, SGE, PBS) or executed locally.
@@ -84,7 +84,7 @@ DESCRIPTION
     BGZF compression and statistics - Updated association analysis using
     kassoc tool
 
-WORKFLOW
+## WORKFLOW
     The complete KMERIA pipeline consists of 5 steps:
 
     1. count - Count k-mers from FASTQ/FASTA files (kmeria count by default,
@@ -93,7 +93,7 @@ WORKFLOW
     4. m2b - Convert matrices to BIMBAM format and generate VCF/PLINK files 5.
     asso - Perform association analysis with kinship correction using kassoc
 
-EXAMPLES
+## EXAMPLES
   Generate scripts for complete pipeline
     perl kmeria_wrapper.pl --step all \ --input /data/fastq_files \ --output
     /results/kmeria_analysis \ --samples sample.list \ --depth-file
@@ -128,7 +128,7 @@ EXAMPLES
     \ --threads 64 \ --use-bimbam-tools \ --kinship-precision 10 \
     --output-precision 5
 
-K-MER COUNTING METHODS
+## K-MER COUNTING METHODS
     The wrapper supports two k-mer counting methods:
 
   Method 1: kmeria count (Default)
@@ -188,7 +188,7 @@ K-MER COUNTING METHODS
     Perl modules: - Getopt::Long - File::Basename - File::Path - Cwd -
     Pod::Usage
 
-FILE FORMATS
+## FILE FORMATS
   Sample list file
 Plain text file with one sample name per line (no header):
   sample1
@@ -213,7 +213,7 @@ Tab or space-separated file with format:
   FAMID  INDID  COV1  COV2  COV3  ...
   1      sample1  0.5   1.2   -0.3
   1      sample2  -0.2  0.8   0.5
-PERFORMANCE TIPS
+## PERFORMANCE TIPS
   K-mer Counting Optimization
     For kmeria count (default): - Adjust --partition-bits based on available
     memory: * 16 bits (default): ~4GB RAM per thread * 18 bits: ~1GB RAM per
@@ -237,7 +237,7 @@ PERFORMANCE TIPS
     datasets, use higher --threads (e.g., 64) - Pre-compute kinship and
     covariates for faster runs
 
-TROUBLESHOOTING
+## TROUBLESHOOTING
   Common Issues and Solutions
     Issue: "No samples found to process" - Check that FASTQ/FASTA files have
     correct extensions (.fq, .fastq, .fa, .fasta) - Verify --samples file
@@ -281,7 +281,7 @@ TROUBLESHOOTING
     output_dir/04_bimbam/convert_job.log
     output_dir/05_association/asso_job.log
 
-FREQUENTLY ASKED QUESTIONS
+## FREQUENTLY ASKED QUESTIONS
   Should I use kmeria count or KMC?
     Use kmeria count (default) for: - Most standard analyses - Faster
     processing time - Lower memory requirements - Direct KMERIA pipeline
@@ -316,18 +316,18 @@ FREQUENTLY ASKED QUESTIONS
 
     Choose tool mode with --use-bimbam-tools for bimbamAsso mode.
 
-AUTHOR
+## AUTHOR
     Updated for KMERIA v2.0 pipeline Original concept based on KMERIA by Chen
     Shuai (chensss1209@gmail.com)
 
-VERSION
-    Version 2.0.0 - Major update with kmeria count support (2025)
+## VERSION
+    Version 2.0.0
 
-CHANGELOG
+## CHANGELOG
     v2.0.0 (2025): - Added support for all kmeria count parameters (-C, -T,
     -p, -c) - Updated filter step to use new compressed output format -
     Enhanced m2b step with BGZF compression and statistics - Updated
     association step to use kassoc tool
 
-SEE ALSO
+## SEE ALSO
     KMERIA documentation: https://github.com/Sh1ne111/KMERIA
