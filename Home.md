@@ -74,33 +74,42 @@
        --output-precision  [INT]    Precision for association output [default: 5]
 
 ## DESCRIPTION
-    kmeria_wrapper.pl is a wrapper script for generating job scripts for the
-    KMERIA v2.0 pipeline. It generates bash scripts that can be manually
-    submitted to cluster job schedulers (SLURM, SGE, PBS) or executed locally.
+    kmeria_wrapper.pl is a wrapper script for generating job scripts for the KMERIA v2.0 pipeline. It generates bash scripts that can be  manually submitted to cluster job schedulers (SLURM, SGE, PBS) or executed locally.
 
-    Key changes in v2.0: - kmeria count outputs binary format by default
-    (optional text with -T) - Updated kctm parameters (batch mode, no-header)
-    - New filter command with compressed output format - Enhanced m2b with
-    BGZF compression and statistics - Updated association analysis using
-    kassoc tool
+    Key changes in v2.0: 
+    - kmeria count outputs binary format by default (optional text with -T); 
+    - Updated kctm parameters (batch mode, no-header);
+    - New filter command with compressed output format;
+    - Enhanced m2b with BGZF compression and statistics - Updated association analysis using bimbamAsso tool;
 
 ## WORKFLOW
     The complete KMERIA pipeline consists of 5 steps:
 
-    1. count - Count k-mers from FASTQ/FASTA files (kmeria count by default,
-    or KMC with --use-kmc) 2. kctm - Build k-mer count matrices from count
-    results 3. filter - Filter matrices by abundance, ploidy, and missing rate
-    4. m2b - Convert matrices to BIMBAM format and generate VCF/PLINK files 5.
-    asso - Perform association analysis with kinship correction using kassoc
+    1. count - Count k-mers from FASTQ/FASTA files (kmeria count by default, or KMC with --use-kmc); 
+    2. kctm - Build k-mer count matrices from count results;
+    3. filter - Filter matrices by abundance, ploidy, and missing rate;
+    4. m2b - Convert matrices to BIMBAM format and generate VCF/PLINK files; 
+    5. asso - Perform association analysis with kinship correction using bimbamAsso
 
 ## EXAMPLES
   Generate scripts for complete pipeline
-    perl kmeria_wrapper.pl --step all \ --input /data/fastq_files \ --output
-    /results/kmeria_analysis \ --samples sample.list \ --depth-file
-    sample_depth.tsv \ --pheno phenotypes.txt \ --threads 32 \ --memory 32G \
-    --kmer 31 \ --min-abund 4 \ --max-abund 1000 \ --batch-size 4 \ --ploidy 4
-    \ --missing 0.6 \ --scheduler slurm \ --queue normal
-
+   ``` 
+   perl kmeria_wrapper.pl --step all \ 
+                          --input /data/fastq_files \ 
+                          --output /results/kmeria_analysis \ 
+                          --samples sample.list \ --depth-file sample_depth.tsv \ 
+                          --pheno phenotypes.txt \ 
+                          --threads 32 \ 
+                          --memory 32 \
+                          --kmer 31 \ 
+                          --min-abund 4 \ 
+                          --max-abund 1000 \ 
+                          --batch-size 4 \ 
+                          --ploidy 4 \ 
+                          --missing 0.6 \ 
+                          --scheduler slurm \ 
+                          --queue normal
+  ```
   Count k-mers using 'kmeria count'
     perl kmeria_wrapper.pl --step count \ --input /data/fastq_files \ --output
     /results/01_kmer_counts \ --samples sample.list \ --threads 32 \ --kmer 31
