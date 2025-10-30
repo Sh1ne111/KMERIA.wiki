@@ -111,32 +111,67 @@
                           --queue normal
   ```
   Count k-mers using 'kmeria count'
-    perl kmeria_wrapper.pl --step count \ --input /data/fastq_files \ --output
-    /results/01_kmer_counts \ --samples sample.list \ --threads 32 \ --kmer 31
-    \ --batch-size 4 \ --scheduler slurm
+  ```
+    perl kmeria_wrapper.pl --step count \ 
+                           --input /data/fastq_files \ 
+                           --output /results/01_kmer_counts \ 
+                           --samples sample.list \ 
+                           --threads 32 \ 
+                           --kmer 31 \ 
+                           -C \
+                           --batch-size 4 \  
+                           --scheduler slurm \
+                           --queue normal
+  ```
 
   Count k-mers using KMC (alternative method,recommended)
-    perl kmeria_wrapper.pl --step count \ --input /data/fastq_files \ --output
-    /results/01_kmer_counts \ --samples sample.list \ --threads 32 \ --kmer 31
-    \ --min-abund 4 \ --batch-size 4 \ --use-kmc \ --kmc-memory 16 \
-    --scheduler slurm
-
+  ```
+    perl kmeria_wrapper.pl --step count \ 
+                           --input /data/fastq_files \ 
+                           --output /results/01_kmer_counts \ 
+                           --samples sample.list \ 
+                           --threads 32 \ 
+                           --kmer 31 \ 
+                           --min-abund 4 \ 
+                           --batch-size 4 \ 
+                           --use-kmc \ 
+                           --kmc-memory 16 \
+                           --scheduler slurm \
+                           --queue normal
+  ```
   Count k-mers with text output and separate strand counting
-    perl kmeria_wrapper.pl --step count \ --input /data/fastq_files \ --output
-    /results/01_kmer_counts \ --threads 32 \ --kmer 21 \ -C \ -T \
-    --batch-size 4
-
-  Association analysis with kassoc (gemma mode)
-    perl kmeria_wrapper.pl --step asso \ --input /results/04_bimbam \ --output
-    /results/05_association \ --pheno phenotypes.txt \ --covar covariates.txt
-    \ --threads 64 \ --kinship-precision 10 \ --output-precision 5
-
-  Association analysis with kassoc (bimbamAsso mode)
-    perl kmeria_wrapper.pl --step asso \ --input /results/04_bimbam \ --output
-    /results/05_association \ --pheno phenotypes.txt \ --covar covariates.txt
-    \ --threads 64 \ --use-bimbam-tools \ --kinship-precision 10 \
-    --output-precision 5
-
+  ```
+    perl kmeria_wrapper.pl --step count \ 
+                           --input /data/fastq_files \
+                           --output /results/01_kmer_counts \ 
+                           --threads 32 \ 
+                           --kmer 31 \ 
+                           -C \ 
+                           -T \
+                           --batch-size 4
+  ```
+  Association analysis with gemma mode
+  ```
+    perl kmeria_wrapper.pl --step asso \ 
+                           --input /results/04_bimbam \ 
+                           --output /results/05_association \ 
+                           --pheno phenotypes.txt \ 
+                           --covar covariates.txt \ 
+                           --threads 64 \ 
+  ```
+  
+ Association analysis with bimbamAsso mode
+ ```   
+    perl kmeria_wrapper.pl --step asso \
+                           --input /results/04_bimbam \ 
+                           --output /results/05_association \ 
+                           --pheno phenotypes.txt \ 
+                           --covar covariates.txt \ 
+                           --threads 64 \ 
+                           --use-bimbam-tools \ 
+                           --kinship-precision 10 \
+                           --output-precision 5
+ ```
 ## K-MER COUNTING METHODS
     The wrapper supports two k-mer counting methods:
 
