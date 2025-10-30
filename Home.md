@@ -171,7 +171,7 @@
                            --use-bimbam-tools \ 
                            --kinship-precision 10 \
                            --output-precision 5
- ```
+ 
 ## K-MER COUNTING METHODS
     The wrapper supports two k-mer counting methods:
 
