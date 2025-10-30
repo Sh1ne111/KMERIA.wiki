@@ -257,6 +257,7 @@ The wrapper supports two k-mer counting methods:
     - File::Path 
     - Cwd 
     - Pod::Usage
+```
 
 ## FILE FORMATS
 ```
