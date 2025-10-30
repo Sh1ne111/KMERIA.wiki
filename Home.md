@@ -328,6 +328,7 @@ Tab or space-separated file with format:
     output_dir/05_association/asso_job.log
 ```
 ## FREQUENTLY ASKED QUESTIONS
+```
   Should I use kmeria count or KMC?
     Use kmeria count (default) for: - Most standard analyses - Faster processing time - Lower memory requirements - Direct KMERIA pipeline
 integration
@@ -353,7 +354,7 @@ integration
      - Ensure fast I/O (SSD storage) 
      - Pre-compute kinship and covariates
      Choose tool mode with --use-bimbam-tools for bimbamAsso mode.
-
+```
 ## AUTHOR
     Updated for KMERIA v2.0 pipeline Original concept based on KMERIA by Chen
     Shuai (chensss1209@gmail.com)
