@@ -198,7 +198,7 @@ The wrapper supports two k-mer counting methods:
     - Sorted output compatible with kctm
 
     Usage: perl kmeria_wrapper.pl --step count --input data/ --output results/ --kmer 31 --use-kmc --kmc-memory 16
-```
+
     Generated command example: 
     kmc -k31 -t32 -m16 -b -ci4 -cs1000 @sample_list.txt output_k31 temp_dir kmc_tools transform output_k31 sort output_sort_k31
 
@@ -244,7 +244,7 @@ The wrapper supports two k-mer counting methods:
                           --min-abund 5 \
                           --scheduler slurm \
                           --queue normal
-```
+
     Software dependencies: 
     - KMERIA v2.0+[](https://github.com/Sh1ne111/KMERIA) 
     - KMC v3.0+ (optional, use with --use-kmc)[](https://github.com/refresh-bio/KMC) 
