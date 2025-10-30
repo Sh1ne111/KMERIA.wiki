@@ -1,4 +1,4 @@
-kmeria_wrapper.pl is a wrapper script for generating job scripts for the KMERIA pipeline,
+**kmeria_wrapper.pl** is a wrapper script for generating job scripts for the KMERIA pipeline,
 with support for various job schedulers (SLURM, SGE, PBS). These scripts need to be manually
 submitted to the cluster system. 
 ```
