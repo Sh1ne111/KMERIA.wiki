@@ -176,61 +176,84 @@
     The wrapper supports two k-mer counting methods:
 
   Method 1: kmeria count (Default)
-    Usage: perl kmeria_wrapper.pl --step count --input /data --output /results
-    --kmer 31
+    Usage: perl kmeria_wrapper.pl --step count --input /data --output /results --kmer 31
 
     Generated command example: kmeria count -k 31 -t 32 -o sample1_k31.bin
     input.fq.gz
 
-    Options specific to kmeria count: -C, --count-separate-strands : Count
-    forward and reverse strands separately (disables canonical k-mer mode) -T,
-    --text-output : Output in text format instead of binary # --partition-bits
-    INT : Partitioning bits for memory optimization [default: 16] -c,
-    --compress-homopolymers : Compress homopolymer regions (experimental)
+    Options specific to kmeria count: 
+     -C, --count-separate-strands : Count forward and reverse strands separately (disables canonical k-mer mode) 
+     -T, --text-output : Output in text format instead of binary # --partition-bits INT : Partitioning bits for memory optimization [default: 16] -c,
+     --compress-homopolymers : Compress homopolymer regions (experimental)
 
-    Output files: - Binary format (default): sample_k31.bin - Text format
-    (with -T): sample_k31.txt
+    Output files: - Binary format (default): sample_k31.bin - Text format (with -T): sample_k31.txt
 
   Method 2: KMC (Alternative)
-    Advantages: - Well-established tool - Highly optimized for large datasets
+    Advantages: 
+    - Well-established tool 
+    - Highly optimized for large datasets
     - Sorted output compatible with kctm
 
-    Usage: perl kmeria_wrapper.pl --step count --input /data --output /results
-    \ --kmer 31 --use-kmc --kmc-memory 16
+    Usage: perl kmeria_wrapper.pl --step count --input data/ --output results/ --kmer 31 --use-kmc --kmc-memory 16
 
-    Generated command example: kmc -k31 -t32 -m16 -b -ci4 -cs1000
-    @sample_list.txt output_k31 temp_dir kmc_tools transform output_k31 sort
-    output_sort_k31
+    Generated command example: 
+    kmc -k31 -t32 -m16 -b -ci4 -cs1000 @sample_list.txt output_k31 temp_dir kmc_tools transform output_k31 sort output_sort_k31
 
-    Options specific to KMC: --use-kmc : Enable KMC mode --kmc-memory INT :
-    Memory allocation in GB [default: 16] --min-abund INT : Minimum k-mer
-    abundance threshold [default: 4] --max-abund INT : Maximum k-mer abundance
-    threshold [default: 1000]
+    Options specific to KMC: 
+    --use-kmc : Enable KMC mode 
+    --kmc-memory INT : Memory allocation in GB [default: 16] 
+    --min-abund INT : Minimum k-mer abundance threshold [default: 4] 
+    --max-abund INT : Maximum k-mer abundance threshold [default: 1000]
 
-    Output files: - sample_k31.kmc_pre, sample_k31.kmc_suf (unsorted KMC
-    database) - sample_sort_k31.kmc_pre, sample_sort_k31.kmc_suf (sorted for
-    kctm)
+    Output files: 
+    - sample_k31.kmc_pre, sample_k31.kmc_suf (unsorted KMC database) 
+    - sample_sort_k31.kmc_pre, sample_sort_k31.kmc_suf (sorted for kctm)
 
   Complete pipeline with parallel association
-    # Full workflow ending with parallel bimbamAsso perl kmeria_wrapper.pl
-    --step all \ -i /data/fastq_files \ -o /results/full_analysis \ --samples
-    sample_list.txt \ -d sample_depth.tsv \ --pheno traits.txt \ -k 31 \ -t 32
-    \ -p 4 \ --missing 0.6 \ --use-bimbam-tools \ --scheduler slurm
+   # Full workflow ending with parallel bimbamAsso 
+    perl kmeria_wrapper.pl --step all \ 
+                           -i /data/fastq_files \ 
+                           -o /results/full_analysis \ 
+                           --samples sample_list.txt \ 
+                           -d sample_depth.tsv \ 
+                           --pheno traits.txt \ 
+                           -k 31 \ 
+                           -t 32 \ 
+                           -p 4 \ 
+                           --missing 0.6 \ 
+                           --use-bimbam-tools \ 
+                           --scheduler slurm \
+                           --queue normal
 
-    # Same pipeline using KMC for counting perl kmeria_wrapper.pl --step all \
-    -i /data/fastq_files \ -o /results/full_analysis \ --samples
-    sample_list.txt \ -d sample_depth.tsv \ --pheno traits.txt \ -k 31 \ -t 32
-    \ -p 4 \ --missing 0.6 \ --use-kmc \ --kmc-memory 24 \ --min-abund 5 \
-    --scheduler slurm
+   # Same pipeline using KMC for counting
+   perl kmeria_wrapper.pl --step all \
+                          -i /data/fastq_files \ 
+                          -o /results/full_analysis \ 
+                          --samples sample_list.txt \ 
+                          -d sample_depth.tsv \ 
+                          --pheno traits.txt \ 
+                          -k 31 \ 
+                          -t 32 \ 
+                          -p 4 \ 
+                          --missing 0.6 \ 
+                          --use-kmc \ 
+                          --kmc-memory 16 \ 
+                          --min-abund 5 \
+                          --scheduler slurm \
+                          --queue normal
 
-    Software dependencies: - KMERIA
-    v2.0+[](https://github.com/Sh1ne111/KMERIA) - KMC v3.0+ (optional, use
-    with --use-kmc)[](https://github.com/refresh-bio/KMC) - PLINK v1.9+ -
-    kassoc (custom association tool) - bimbamKin and bimbamAsso (if using
-    --use-bimbam-tools)
+    Software dependencies: 
+    - KMERIA v2.0+[](https://github.com/Sh1ne111/KMERIA) 
+    - KMC v3.0+ (optional, use with --use-kmc)[](https://github.com/refresh-bio/KMC) 
+    - PLINK v1.9+ 
+    -kassoc (custom association tool) - bimbamKin and bimbamAsso (if using --use-bimbam-tools)
 
-    Perl modules: - Getopt::Long - File::Basename - File::Path - Cwd -
-    Pod::Usage
+    Perl modules: 
+    - Getopt::Long 
+    - File::Basename 
+    - File::Path 
+    - Cwd 
+    - Pod::Usage
 
 ## FILE FORMATS
   Sample list file
@@ -258,49 +281,25 @@ Tab or space-separated file with format:
   1      sample1  0.5   1.2   -0.3
   1      sample2  -0.2  0.8   0.5
 ## PERFORMANCE TIPS
-  K-mer Counting Optimization
-    For kmeria count (default): - Adjust --partition-bits based on available
-    memory: * 16 bits (default): ~4GB RAM per thread * 18 bits: ~1GB RAM per
-    thread * 20 bits: ~256MB RAM per thread - Use binary output (default) to
-    save disk space - Process multiple samples in parallel with appropriate
-    --batch-size
-
-    For KMC (--use-kmc): - Set --kmc-memory to 60-70% of available RAM - Use
-    SSD/fast storage for temporary files - Adjust --min-abund and --max-abund
-    to filter low-quality k-mers early
 
   Batch Size Selection
-    The --batch-size parameter controls how many samples are processed per job
-    script: - Small batches (2-4): Better for job scheduler queue management -
-    Large batches (10-20): Fewer job scripts, easier to track - Consider:
-    total samples, wall time limits, checkpoint/restart needs
+  The --batch-size parameter controls how many samples are processed per job script: 
+   - Small batches (2-4): Better for job scheduler queue management 
+   - Large batches (10-20): Fewer job scripts, easier to track - Consider: total samples, wall time limits, checkpoint/restart needs
 
   Association Analysis Optimization
     The association step uses the kassoc tool, which handles internal
-    parallelism: - Use --threads to control concurrency level - For large
-    datasets, use higher --threads (e.g., 64) - Pre-compute kinship and
-    covariates for faster runs
+    parallelism: 
+   - Use --threads to control concurrency level - For large datasets, use higher --threads (e.g., 64) 
+   - Pre-compute kinship and covariates for faster runs
 
 ## TROUBLESHOOTING
   Common Issues and Solutions
-    Issue: "No samples found to process" - Check that FASTQ/FASTA files have
-    correct extensions (.fq, .fastq, .fa, .fasta) - Verify --samples file
-    contains valid sample names (one per line) - Ensure input directory path
-    is correct
+    Issue: "No samples found to process" 
+     - Check that FASTQ/FASTA files have correct extensions (.fq, .fastq, .fa, .fasta) 
+     - Verify --samples file contains valid sample names (one per line) 
+     - Ensure input directory path is correct
 
-    Issue: kmeria count output not compatible with kctm - Currently, kctm
-    expects KMC sorted database format - Solution 1: Use --use-kmc flag for
-    counting - Solution 2: Convert kmeria count output to KMC format
-    (tool-specific) - Solution 3: Wait for kctm update to support kmeria count
-    format directly
-
-    Issue: Out of memory during kctm - Reduce --kctm-batch size (default:
-    10000) - Process fewer samples at once - Use machine with more RAM
-    (recommended: 128GB+)
-
-    Issue: Jobs fail with "command not found" - Verify all required software
-    is installed and in PATH - Load required modules on HPC: module load
-    kmeria kmc plink kassoc - Check dependency status before running
 
   Checking Job Status
     After submitting jobs to the cluster:
@@ -327,45 +326,34 @@ Tab or space-separated file with format:
 
 ## FREQUENTLY ASKED QUESTIONS
   Should I use kmeria count or KMC?
-    Use kmeria count (default) for: - Most standard analyses - Faster
-    processing time - Lower memory requirements - Direct KMERIA pipeline
-    integration
+    Use kmeria count (default) for: - Most standard analyses - Faster processing time - Lower memory requirements - Direct KMERIA pipeline
+integration
 
-    Use KMC (--use-kmc) for: - Very large datasets (>100GB per sample) - When
-    you need strict abundance filtering - Compatibility with other KMC-based
-    workflows
+    Use KMC (--use-kmc) for: - Very large datasets (>100GB per sample) - When you need strict abundance filtering - Compatibility with other KMC-based workflows
 
-    Consider: - Shorter k-mers: More sensitive, more false positives, less
-    memory - Longer k-mers: More specific, fewer false positives, more memory
+    Consider: - Shorter k-mers: More sensitive, more false positives, less memory - Longer k-mers: More specific, fewer false positives, more memory
 
   How do I process paired-end reads?
-    Both methods automatically detect and process paired-end files: - Files
-    matching: sample_R1.fq.gz and sample_R2.fq.gz - Or: sample_1.fq.gz and
-    sample_2.fq.gz
+    Both methods automatically detect and process paired-end files: - Files matching: sample_R1.fq.gz and sample_R2.fq.gz - Or: sample_1.fq.gz and sample_2.fq.gz
 
-    The script will: - kmeria count: Process each file separately (generates
-    multiple output files) - KMC: Combine both files in a single k-mer
-    database
+    The script will: - kmeria count: Process each file separately (generates multiple output files) - KMC: Combine both files in a single k-mer database
 
   Can I restart a failed pipeline?
-    Yes! Since each step generates independent job scripts: 1. Identify which
-    step failed (check log files) 2. Fix the issue (add memory, correct input
-    files, etc.) 3. Re-run only that specific step: --step
-    count|kctm|filter|m2b|asso 4. Continue with subsequent steps
+    Yes! Since each step generates independent job scripts: 
+    1. Identify which step failed (check log files) 
+    2. Fix the issue (add memory, correct input files, etc.) 
+    3. Re-run only that specific step: --step count|kctm|filter|m2b|asso 4. Continue with subsequent steps
 
   How do I speed up association analysis?
-    The kassoc tool handles internal parallelism: - Use --threads to set
-    concurrency (e.g., 64) - Ensure fast I/O (SSD storage) - Pre-compute
-    kinship and covariates
-
-    Choose tool mode with --use-bimbam-tools for bimbamAsso mode.
+    The association step handles internal parallelism: 
+     - Use --threads to set concurrency (e.g., 64) 
+     - Ensure fast I/O (SSD storage) 
+     - Pre-compute kinship and covariates
+     Choose tool mode with --use-bimbam-tools for bimbamAsso mode.
 
 ## AUTHOR
     Updated for KMERIA v2.0 pipeline Original concept based on KMERIA by Chen
     Shuai (chensss1209@gmail.com)
-
-## VERSION
-    Version 2.0.0
 
 ## CHANGELOG
     v2.0.0 (2025): - Added support for all kmeria count parameters (-C, -T,
