@@ -208,7 +208,7 @@
     Output files: 
     - sample_k31.kmc_pre, sample_k31.kmc_suf (unsorted KMC database) 
     - sample_sort_k31.kmc_pre, sample_sort_k31.kmc_suf (sorted for kctm)
-
+```
   Complete pipeline with parallel association
     Full workflow ending with parallel bimbamAsso 
     perl kmeria_wrapper.pl --step all \ 
