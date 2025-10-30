@@ -1,3 +1,7 @@
+kmeria_wrapper.pl is a wrapper script for generating job scripts for the KMERIA pipeline,
+with support for various job schedulers (SLURM, SGE, PBS). These scripts need to be manually
+submitted to the cluster system. 
+
 perl /KMERIA/scripts/kmeria_wrapper.pl --step all \
   --input /path/to/fastq_files \
   --output /path/to/kmeria_results \
