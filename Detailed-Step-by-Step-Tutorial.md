@@ -207,31 +207,31 @@ Examples:
 #
 # Examples:
 #             # Basic conversion with linear normalization (default)
-#             m2b --in filtered_matrices/ --out bimbam_output/
+#             kmeria m2b --in filtered_matrices/ --out bimbam_output/
 #
 #             # Quantile-based normalization (robust to outliers)
-#             m2b --in matrices/ --out bimbam/ --quantile-norm
+#             kmeria m2b --in matrices/ --out bimbam/ --quantile-norm
 #
 #             # Custom quantile thresholds (1st and 99th percentiles)
-#             m2b --in matrices/ --out bimbam/ --quantile-norm \
+#             kmeria m2b --in matrices/ --out bimbam/ --quantile-norm \
 #                   --lower-quantile 0.01 --upper-quantile 0.99
 #
 #             # Quantile normalization with custom output range
-#             m2b --in matrices/ --out bimbam/ --quantile-norm \
+#             kmeria m2b --in matrices/ --out bimbam/ --quantile-norm \
 #                   --min-range -1.0 --max-range 1.0
 #
 #             # High-throughput with quantile normalization
-#             m2b --in large_data/ --out output/ --quantile-norm \
+#             kmeria m2b --in large_data/ --out output/ --quantile-norm \
 #                   --threads 16 --bgzf-threads 8 --level 3 --verbose
 #
 #             # No normalization (preserve original values)
-#             m2b --in matrices/ --out bimbam/ --no-normalize
+#             kmeria m2b --in matrices/ --out bimbam/ --no-normalize
 #
 #             # Maximum compression with quantile normalization
-#             m2b --in matrices/ --out bimbam/ --quantile-norm --level 9
+#             kmeria m2b --in matrices/ --out bimbam/ --quantile-norm --level 9
 #
 #             # No compression (maximum speed) with quantile normalization
-#             m2b --in matrices/ --out bimbam/ --quantile-norm --no-compressFormat:
+#             kmeria m2b --in matrices/ --out bimbam/ --quantile-norm --no-compressFormat:
 #
 # Output Format:
 #             - With BGZF (default): .bimbam.gz files (BGZF format)
@@ -244,7 +244,7 @@ Examples:
 ```
 # Random sampling of k-mers for PCA and kinship calculation (~0.1% (10,000,000) of total k-mers).
 
- kmeria sketch -n 10000000 $i >> sampling_kmer.bimbam
+kmeria sketch -n 10000000 $i >> sampling_kmer.bimbam
 
 kmeria b2g -i sampling_kmer.bimbam -s <sample_list> -o sampling.geno
 ```
@@ -315,6 +315,8 @@ gemma -bfile sampling.geno -gk -p phenotype.tsv -o kinship
 # Examples:
 #             
 #             # Using kmeria association tools (bimbamAsso) with pre-computed kinship
-#             asso --tool bimbamAsso -i bimbam_files/ -p pheno.txt \
+#             kmeria asso --tool bimbamAsso -i bimbam_files/ -p pheno.txt \
 #                       -s samples.txt -k kinship.txt --bimbam-gzip -t num_threads -o results/
+#
+#########################################################################################################################
 ```
