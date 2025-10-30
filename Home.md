@@ -1,6 +1,6 @@
 # KMERIA Wiki Documentation
 
-This document contains detailed instructions for using the KMERIA software, aiming to guide users from installation and configuration to running the complete analysis pipeline.
+This document contains detailed instructions for using the KMERIA software, aiming to guide users to running the complete analysis pipeline.
 
 
 
