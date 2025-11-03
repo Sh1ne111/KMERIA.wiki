@@ -244,7 +244,7 @@ Examples:
 ```
 # Random sampling of k-mers for PCA and kinship calculation (~0.1% (10,000,000) of total k-mers).
 
-kmeria sketch -n 10000000 $i >> sampling_kmer.bimbam
+for i in bimbam/*.bimbam.gz; do kmeria sketch -n 2000 $i >> sampling_kmer.bimbam; done
 
 kmeria b2g -i sampling_kmer.bimbam -s <sample_list> -o sampling.geno
 ```
