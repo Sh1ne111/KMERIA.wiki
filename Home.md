@@ -267,30 +267,31 @@ The wrapper supports two k-mer counting methods:
 
 ## FILE FORMATS
 ```
-  Sample list file
+Sample list file
 Plain text file with one sample name per line (no header):
   sample1
   sample2
   sample3
-  Depth file (sample_depth.tsv)
+
+Depth file (sample_depth.tsv)
 Tab-separated file with sample names and depth values:
   sample1    45.2
   sample2    52.8
   sample3    38.9
-  Phenotype file
+
+Phenotype file
 Tab or space-separated file with format:
   sample1  1.5    0
   sample2  2.3    1
   sample3  1.8    1
-    Note: The kassoc tool assumes the phenotype file has sample in column 1
-    and phenotype in the specified column (default 1, meaning column 2 if file
-    has sample PHENO).
+Note: The assoc tool assumes the phenotype file has sample in column 1 and phenotype in the specified column (default 1, meaning column 2 if file has sample PHENO).
 
-  Covariate file
+Covariate file
 Tab or space-separated file with format:
   FAMID  INDID  COV1  COV2  COV3  ...
-  1      sample1  0.5   1.2   -0.3
-  1      sample2  -0.2  0.8   0.5
+  sample1      sample1  0.5   1.2   -0.3
+  sample2      sample2  -0.2  0.8   0.5
+
 ```
 ## PERFORMANCE TIPS
 
