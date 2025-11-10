@@ -1,6 +1,6 @@
 ## 1. Binary K-mer Matrix to BGZIP Conversion 
 First, convert the binary k-mer matrices to BGZF format using the **kbin2bgzf** program:
-
+```
 @Prog:              Binary K-mer Matrix to BGZIP Converter
  @Version:           v1.0.0
 
@@ -42,12 +42,12 @@ First, convert the binary k-mer matrices to BGZF format using the **kbin2bgzf** 
  Output Format:
              Tab-separated format: kmer_sequence \t freq1 \t freq2 \t ... \t freqN
              Compressed with BGZF (compatible with tabix/bgzip)
-
+```
 
 ## 2. K-mer Retrieval
 After generating the BGZF format files, use the **retrieve_kmer** program:
 
-
+```
 Usage: retrieve_kmer search [options] kmer_matrix.gz <query_sequence(s)>
 
 Description:
@@ -83,3 +83,4 @@ Examples:
 
     # Multiple queries
     retrieve_kmer search matrix.gz ATCG GCTA TTAA
+```
