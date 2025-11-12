@@ -1,72 +1,112 @@
-#### Post-GWAS analyses.
-KMERIA also provides some post-GWAS analysis options, such as mapping k-mers to a reference genome, finding and mapping the source reads or aligned bams for k-mers, and mapping them to a linear genome or graph-based pangenome.
+#### Post-GWAS analyses
 
-<Once we found a k -mer that is associated with the phenotype we might want to find the short sequence reads it originated from. To find the reads containing a k -mer of interest you have to do two things. First, you need to find in which accessions/strains the k -mer was present. This can be done using the **kmeria fkr** functionality. Then you need to filter the reads and look for reads from the sample of interest and filter the ones that contain your k -mer(s).>
+KMERIA provides several post-GWAS analysis functionalities. These include:
 
-Some functionalities of this tools, please check detail through kmeria program.
+* Mapping k-mers to a reference genome.
 
-#### Blast based method to quickly anchor the genome location of associated k-mers  (naive approach)
+* Identifying and mapping the source reads (from raw FASTQ or aligned BAMs) containing those k-mers.
+
+* Aligning these extracted reads to either a linear reference or a graph-based pangenome.
+
+When a k-mer is found to be associated with a phenotype, a common next step is to identify the original short reads it came from. This process helps pinpoint the genomic context. KMERIA simplifies this:
+
+First, you identify the k-mers of interest (e.g., from an association test results file).
+
+Then, you use the **kmeria fkr** command to scan the raw read files (FASTQ) for the samples. This command efficiently extracts the read pairs containing one or more k-mers of interest.
+
+For detailed usage and additional functionalities, please refer to the **kmeria --help** documentation.
+
+
+#### BLAST-based Mapping of Associated k-mers (Naive Approach)
+This method provides a quick way to find the approximate genomic location of the k-mers themselves.
 ```
-#Associated kmer results
-assoc_file=asso_thres1e-4.txt
+# Define the association results file
+assoc_file="asso_thres1e-4.txt"
 
-#kmer fasta with pvalue
-grep -v 'chr' $assoc_file | awk '{printf ">asso_kmer%d_%s\n%s\n", NR-1, $12, $2}' >sigkmer.assoc.fasta
+# Create a FASTA file from significant k-mers (assumes header line)
+# We extract the k-mer (column 1) and its p-value (column 3 in bimbamAsso result)
+awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
 
-# blast to monoploid genome
-blastn -query sigkmer.assoc.fasta -db dbname -out sigkmer.assoc.blastn -evalue 1e-3 -outfmt 6 -num_threads 8
+# Or extract the k-mer (column 2) and its p-value (column 12 in GEMMA result)
+awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
 
-#Remove contig/scaffod
+# BLAST k-mers against the monoploid reference genome database
+blastn -query sigkmer.assoc.fasta \
+       -db dbname \
+       -out sigkmer.assoc.blastn \
+       -evalue 1e-3 \
+       -outfmt 6 \
+       -num_threads 8
+
+# Filter BLAST results:
+# 1. Remove hits to unplaced contigs/scaffolds (e.g., Chr00, tig, scaf)
 grep -vE '^Chr00|^tig|^scaf' sigkmer.assoc.blastn | awk '!a[$1]++' > sigkmer.assoc.blastn.filter
 
-awk '{print $1"\t"$2"\t"$9"\t"$10}' sigkmer.assoc.blastn.filter|sort -k2,2 -k3,3n > sigkmer.blastn.genome.coord
+# Reformat for plotting (example)
+awk '{print $1"\t"$2"\t"$9"\t"$10}' sigkmer.assoc.blastn.filter | sort -k2,2 -k3,3n > sigkmer.blastn.genome.coord
 awk -F '_|\t' '{print $1"_"$2"\t"$4"\t"$5"\t"$3}' sigkmer.blastn.genome.coord > sigkmer.assoc.blastn.plot.txt
 ```
 
-#### Graph-based pangenome architectures improve physical mapping precision of association-linked k-mers.
+#### Pangenome Graph-based Read Mapping
+This approach uses the reads containing the associated k-mers to achieve more precise mapping on a pangenome graph.
 ```
-#Associated kmer results
-assoc_file=asso_thres1e-4.txt
+# Define the association results file
+assoc_file="asso_thres1e-4.txt"
 
-#k-mer fasta with P-value
-grep -v 'chr' $assoc_file | awk '{printf ">asso_kmer%d_%s\n%s\n", NR-1, $12, $2}' >sigkmer.assoc.fasta
+# Create a FASTA file from significant k-mers (assumes header line)
+# We extract the k-mer (column 1) and its p-value (column 3 in bimbamAsso result)
+awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
 
-#Extract associated k-mer reads from the fastq file with 'kmeria fr', the P-value is embedded in the output fastq sequence.
+# Or extract the k-mer (column 2) and its p-value (column 12 in GEMMA result)
+awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
+
+
+# Extract reads containing significant k-mers from each sample using 'kmeria fkr'
+# Usage: kmeria fkr <reads1.fq.gz> <reads2.fq.gz> <kmer.fasta> <kmer_size> <output_prefix>
+
 kmeria fkr Reseq/sample1_r1.fq.gz Reseq/sample1_r2.fq.gz sigkmer.assoc.fasta 31 sample1_sigkmer_asso
 kmeria fkr Reseq/sample2_r1.fq.gz Reseq/sample2_r2.fq.gz sigkmer.assoc.fasta 31 sample2_sigkmer_asso
 ...
 kmeria fkr Reseq/sampleN_r1.fq.gz Reseq/sampleN_r2.fq.gz sigkmer.assoc.fasta 31 sampleN_sigkmer_asso
 
-#Merge all the fastq
+#Merge all extracted read files
 cat *_sigkmer_asso_r1.fastq > trait_assoc_r1.fastq
 cat *_sigkmer_asso_r2.fastq > trait_assoc_r2.fastq
 
 # Map the associated reads to the graph-based pangenome
 minigraph -x sr -t $threads pangenome.gfa trait_assoc_r1.fastq trait_assoc_r2.fastq -o trait_aln.gaf
 
-# Manhattan plot input file generation through standardized text processing of GAF results.
+#Process the GAF output to generate files for a Manhattan plot.
+
  ```
 
-#### Strategies enable enhanced alignment accuracy to linear monoploid reference genomes through positional constraints derived from association-kmer-linked reads.
+#### Linear Reference Genome Read Mapping
+This strategy uses the associated k-mer-linked reads for high-accuracy alignment to a standard linear reference genome.
 ```
-#Associated kmer results
-assoc_file=asso_thres1e-4.txt
+# Define the association results file
+assoc_file="asso_thres1e-4.txt"
 
-#k-mer fasta with P-value
-grep -v 'chr' $assoc_file | awk '{printf ">asso_kmer%d_%s\n%s\n", NR-1, $12, $2}' >sigkmer.assoc.fasta
+# Create a FASTA file from significant k-mers (assumes header line)
+# We extract the k-mer (column 1) and its p-value (column 3 in bimbamAsso result)
+awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
 
-#Extract associated k-mer reads from the fastq file with 'kmeria fr', the P-value is embedded in the output fastq sequence.
+# Or extract the k-mer (column 2) and its p-value (column 12 in GEMMA result)
+awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
+
+# Extract reads containing significant k-mers from each sample using 'kmeria fkr'
+# Usage: kmeria fkr <reads1.fq.gz> <reads2.fq.gz> <kmer.fasta> <kmer_size> <output_prefix>
 kmeria fkr Reseq/sample1_r1.fq.gz Reseq/sample1_r2.fq.gz sigkmer.assoc.fasta 31 sample1_sigkmer_asso
 kmeria fkr Reseq/sample2_r1.fq.gz Reseq/sample2_r2.fq.gz sigkmer.assoc.fasta 31 sample2_sigkmer_asso
-...
-kmeria fr Reseq/sampleN_r1.fq.gz Reseq/sampleN_r2.fq.gz sigkmer.assoc.fasta 31 sampleN_sigkmer_asso
+# ... repeat for all samples ...
+kmeria fkr Reseq/sampleN_r1.fq.gz Reseq/sampleN_r2.fq.gz sigkmer.assoc.fasta 31 sampleN_sigkmer_asso
 
-#Merge all the fastq
+# Merge all extracted read files
+# Note: Ensure the glob '*' only matches the intended files
 cat *_sigkmer_asso_r1.fastq > trait_assoc_r1.fastq
 cat *_sigkmer_asso_r2.fastq > trait_assoc_r2.fastq
 
 # Map the associated reads to the linear monoploid genome
-minimap2 -x sr -t 32 Ss09_hap1.fa TN_assoc_R1.fastq TN_assoc_R2.fastq -o TN_aln.paf
+minimap2 -x sr -t $threads "$reference_genome" trait_assoc_r1.fastq trait_assoc_r2.fastq -o trait_aln.paf
 
-# Manhattan plot input file generation through standardized text processing of PAF results.
+# Process the PAF output to generate files for a Manhattan plot.
  ```
