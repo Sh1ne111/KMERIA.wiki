@@ -10,15 +10,16 @@ perl /KMERIA/scripts/kmeria_wrapper.pl --step all \
   --kmer 31 \
   --min-abund 5 \
   --max-abund 1000 \
-  --batch_size 2 \
-  --use-kmc \ # Optional, default: kmeria count
-  --kmc-memory 32 \ # Optional, default: kmeria count
+  --batch-size 2 \
+  # Optional, default: kmeria count
+  --use-kmc \
+  --kmc-memory 32 \
   --ploidy 4 \
   --depth-file /path/to/sample_depths.txt \
   --pheno /path/to/phenotypes.txt \
   --pheno-col 1 \
-  --use-bimbam-tools \  # Optional: Use 'bimbamAsso' instead of 'gemma'
-  --parallel-bimbam 32 \
+  # Optional: Use built-in 'bimbamAsso' instead of 'gemma'
+  --use-bimbam-tools \
   --scheduler slurm \
   --queue hebhcnormal01
 ```
