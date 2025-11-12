@@ -8,15 +8,6 @@ Building k-mer count matrices from resequencing reads. First, you need to decide
 kmeria count sample1_r1/r2.fastq.gz -t 4 -C -o sample1_k31.bin
 ...
 kmeria count sampleN_r1/r2.fastq.gz -t 4 -C -o sampleN_k31.bin
-```
-
-- We also support the k-mer counting file using KMC (https://github.com/refresh-bio/KMC)
-
-```
-ls sampleN_*.fastq.gz > sampleN_input.txt
-kmc -k31 -t4 -m32 -b -ci5 -cs1000 @sampleN_input.path sampleN_k31 . 
-
-kmc_tools transform sampleN_k31 sort sampleN_sort_k31
 
 Document:
 
@@ -39,6 +30,15 @@ Examples:
   kmeria count -k 21 -C input.fq.gz -o results.bin
   kmeria count -k 21 -H hist.txt input.fq.gz -o results.bin
   kmeria count -k 21 -T input.fq.gz -o results.txt
+```
+
+- We also support the k-mer counting file using KMC (https://github.com/refresh-bio/KMC)
+
+```
+ls sampleN_*.fastq.gz > sampleN_input.txt
+kmc -k31 -t4 -m32 -b -ci5 -cs1000 @sampleN_input.path sampleN_k31 . 
+
+kmc_tools transform sampleN_k31 sort sampleN_sort_k31
 
 ```
 
