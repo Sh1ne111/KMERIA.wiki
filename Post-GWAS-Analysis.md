@@ -25,10 +25,10 @@ assoc_file="asso_thres1e-4.txt"
 
 # Create a FASTA file from significant k-mers (assumes header line)
 # We extract the k-mer (column 1) and its p-value (column 3 in bimbamAsso result)
-awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
+awk '{printf ">asso_kmer%d_%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
 
 # Or extract the k-mer (column 2) and its p-value (column 12 in GEMMA result)
-awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
+awk '{printf ">asso_kmer%d_%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
 
 # BLAST k-mers against the monoploid reference genome database
 blastn -query sigkmer.assoc.fasta \
@@ -55,10 +55,10 @@ assoc_file="asso_thres1e-4.txt"
 
 # Create a FASTA file from significant k-mers (assumes header line)
 # We extract the k-mer (column 1) and its p-value (column 3 in bimbamAsso result)
-awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
+awk '{printf ">asso_kmer%d_%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
 
 # Or extract the k-mer (column 2) and its p-value (column 12 in GEMMA result)
-awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
+awk '{printf ">asso_kmer%d_%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
 
 
 # Extract reads containing significant k-mers from each sample using 'kmeria fkr'
@@ -88,10 +88,10 @@ assoc_file="asso_thres1e-4.txt"
 
 # Create a FASTA file from significant k-mers (assumes header line)
 # We extract the k-mer (column 1) and its p-value (column 3 in bimbamAsso result)
-awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
+awk '{printf ">asso_kmer%d_%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
 
 # Or extract the k-mer (column 2) and its p-value (column 12 in GEMMA result)
-awk '{printf ">asso_kmer%d_p%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
+awk '{printf ">asso_kmer%d_%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
 
 # Extract reads containing significant k-mers from each sample using 'kmeria fkr'
 # Usage: kmeria fkr <reads1.fq.gz> <reads2.fq.gz> <kmer.fasta> <kmer_size> <output_prefix>
