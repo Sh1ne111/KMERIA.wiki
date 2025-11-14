@@ -35,6 +35,7 @@ blastn -query sigkmer.assoc.fasta \
        -db dbname \
        -out sigkmer.assoc.blastn \
        -evalue 1e-3 \
+       -word_size 9 \
        -outfmt 6 \
        -num_threads 8
 
