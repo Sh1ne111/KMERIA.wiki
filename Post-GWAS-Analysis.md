@@ -41,7 +41,7 @@ blastn -query sigkmer.assoc.fasta \
 
 # Filter BLAST results:
 # 1. Remove hits to unplaced contigs/scaffolds (e.g., Chr00, tig, scaf)
-grep -vE '^Chr00|^tig|^scaf' sigkmer.assoc.blastn | awk '!a[$1]++' > sigkmer.assoc.blastn.filter
+grep -vE 'Chr00|tig|scaf' sigkmer.assoc.blastn | awk '!a[$1]++' > sigkmer.assoc.blastn.filter
 
 # Reformat for plotting (example)
 awk '{print $1"\t"$2"\t"$9"\t"$10}' sigkmer.assoc.blastn.filter | sort -k2,2 -k3,3n > sigkmer.blastn.genome.coord
