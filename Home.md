@@ -343,7 +343,6 @@ Tab or space-separated file with format:
 Should I use kmeria count or KMC?
     Use kmeria count (default) for: 
            - Most standard analyses 
-           - Faster processing time
            - Direct KMERIA pipeline
 integration
     Use KMC (--use-kmc) for: 
