@@ -279,6 +279,11 @@ Tab-separated file with sample names and depth values:
   sample2    52.8
   sample3    38.9
 
+For Mixed ploidy species (sample_depth.tsv):
+  sample1    45.2    4
+  sample2    52.8    8
+  sample3    38.9    4
+
 Phenotype file
 Tab or space-separated file with format:
   sample1  1.5    0
@@ -291,8 +296,8 @@ Tab or space-separated file with format:
   FAMID  INDID  COV1  COV2  COV3  ...
   sample1      sample1  0.5   1.2   -0.3
   sample2      sample2  -0.2  0.8   0.5
-
 ```
+
 ## PERFORMANCE TIPS
 
   Batch Size Selection
