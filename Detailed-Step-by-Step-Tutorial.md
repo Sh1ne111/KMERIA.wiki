@@ -246,7 +246,7 @@ Examples:
 
 for i in bimbam/*.bimbam.gz; do kmeria sketch -n 2000 $i >> sampling_kmer.bimbam; done
 
-kmeria b2g -i sampling_kmer.bimbam -s <sample_list> -o sampling.geno
+kmeria b2g -i sampling_kmer.bimbam -s <sample_list> -o sampling.geno --no-validate
 ```
 *b2g* This command is useful, if you want to calculate the PCA and kinship on sampling k-mers 
 using external software such as *PLINK* or *GEMMA* program.
@@ -254,7 +254,13 @@ using external software such as *PLINK* or *GEMMA* program.
 ```
 plink --vcf sampling.geno --make-bed --out sampling.geno
 gemma -bfile sampling.geno -gk -p phenotype.tsv -o kinship
+
+or 
+
+bimbamKin sampling.bimbam(.gz) sampling.BN.kinMat -b -d 10 -g
 ```
+
+
 #### (6) k-mer-based assocation studies.
 
 ```
