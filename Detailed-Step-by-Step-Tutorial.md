@@ -5,9 +5,9 @@ Building k-mer count matrices from resequencing reads. First, you need to decide
 
 ```
 # kmer counting
-kmeria count sample1_r1/r2.fastq.gz -t 4 -C -o sample1_k31.bin
+kmeria count sample1_r1/r2.fastq.gz -t 4 -C -m 4 -M 1000 -o sample1_k31.bin
 ...
-kmeria count sampleN_r1/r2.fastq.gz -t 4 -C -o sampleN_k31.bin
+kmeria count sampleN_r1/r2.fastq.gz -t 4 -C -m 4 -M 1000 -o sampleN_k31.bin
 
 Document:
 
@@ -22,11 +22,17 @@ Options:
   -T         Text output (instead of binary)
   -p INT     Partitioning bits [default: 16]
 
+Filtering Options:
+  -m INT     Minimum k-mer abundance (count) to output [default: 1]
+  -M INT     Maximum k-mer abundance (count) to output [default: unlimited]
+
 Advanced:
   -c         Compress homopolymers (experimental)
 
 Examples:
   kmeria count -k 21 -t 8 input.fq.gz -o results.bin
+  kmeria count -k 21 -m 5 input.fq.gz -o results.bin
+  kmeria count -k 21 -m 5 -M 100 input.fq.gz -o results.bin
   kmeria count -k 21 -C input.fq.gz -o results.bin
   kmeria count -k 21 -H hist.txt input.fq.gz -o results.bin
   kmeria count -k 21 -T input.fq.gz -o results.txt
