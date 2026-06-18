@@ -2,7 +2,7 @@
 
 KMERIA provides several post-GWAS analysis functionalities. These include:
 
-* Mapping k-mers to a reference genome.
+* Mapping k-mers to a reference genome (Naive Approach).
 
 * Identifying and mapping the source reads (from raw FASTQ or aligned BAMs) containing those k-mers.
 
