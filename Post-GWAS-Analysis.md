@@ -20,14 +20,24 @@ For detailed usage and additional functionalities, please refer to the **kmeria 
 #### BLAST-based Mapping of Associated k-mers (Naive Approach)
 This method provides a quick way to find the approximate genomic location of the k-mers themselves.
 ```
-# Define the association results file
+# ===================================================================================
+# Define the association results file (assoc_file)
+# This file is extracted from the full association output (e.g., from bimbamAsso
+# or gemma) by filtering for significant k‑mers based on p‑value. To retain
+# enough loci for a clear Manhattan plot, we recommend using a threshold of
+# P-value < 1.0e‑4. The file should contain at least k‑mer identifier and its p‑value
+# in the appropriate columns (see extraction examples below).
+# ===================================================================================
+
 assoc_file="asso_thres1e-4.txt"
 
 # Create a FASTA file from significant k-mers (assumes header line)
 # We extract the k-mer (column 1) and its p-value (column 3 in bimbamAsso result)
+awk '$3 < 1e-4' all_assoc_results > $assoc_file
 awk '{printf ">asso_kmer%d_%s\n%s\n", NR, $3, $1}' "$assoc_file" > sigkmer.assoc.fasta
 
-# Or extract the k-mer (column 2) and its p-value (column 12 in GEMMA result)
+# Or extract the k-mer (column 2) and its p-value (column 12 in GEMMA result)  
+awk '$12 < 1e-4' all_assoc_results > $assoc_file
 awk '{printf ">asso_kmer%d_%s\n%s\n", NR, $12, $2}' "$assoc_file" > sigkmer.assoc.fasta
 
 # BLAST k-mers against the monoploid reference genome database
