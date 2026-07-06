@@ -8,6 +8,8 @@ KMERIA provides several post-GWAS analysis functionalities. These include:
 
 * Aligning these extracted reads to either a linear reference or a graph-based pangenome.
 
+* Suggested downstream reassembly strategy for target Phenotype-associated SV detection. 
+
 When a k-mer is found to be associated with a phenotype, a common next step is to identify the original short reads it came from. This process helps pinpoint the genomic context. KMERIA simplifies this:
 
 First, you identify the k-mers of interest (e.g., from an association test results file).
@@ -121,3 +123,7 @@ minimap2 -x sr -t $threads "$reference_genome" trait_assoc_r1.fastq trait_assoc_
 
 # Process the PAF output to generate files for a Manhattan plot.
  ```
+#### Suggested downstream reassembly strategy for target Phenotype-associated SV detection
+
+To enable in-depth exploration of structural variants (SVs) significantly associated with target phenotypes, we recommend a downstream reassembly strategy based on the source reads of these significant k‑mers. Specifically, users can extract and assemble the corresponding reads de novo using **SPAdes** (with the **--careful** flag to enhance accuracy) to generate contigs. Subsequently, it is advisable to align these contigs to a reference genome via **minimap2**, or alternatively, perform** a standalone nucleotide homology search via blastn. This recommended workflow ultimately yields sorted, indexed, and quality‑filtered BAM files, which serve as inputs for downstream SV detection, annotation, and visualization.
+
