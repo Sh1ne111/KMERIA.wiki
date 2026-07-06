@@ -16,8 +16,6 @@ First, you identify the k-mers of interest (e.g., from an association test resul
 
 Then, you use the **kmeria fkr** command to scan the raw read files (FASTQ) for the samples. This command efficiently extracts the read pairs containing one or more k-mers of interest.
 
-For detailed usage and additional functionalities, please refer to the **kmeria --help** documentation.
-
 
 #### BLAST-based Mapping of Associated k-mers (Naive Approach)
 This method provides a quick way to find the approximate genomic location of the k-mers themselves.
